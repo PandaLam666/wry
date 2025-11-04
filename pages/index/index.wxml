@@ -1,0 +1,76 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 练习界面 -->
+  <view wx:if="{{!isFinished}}" class="practice-container">
+    <!-- 进度显示 -->
+    <view class="progress-bar">
+      <text class="progress-text">{{currentIndex + 1}} / {{totalCount}}</text>
+      <view class="progress-bg">
+        <view class="progress-fill" style="width: {{(currentIndex + 1) / totalCount * 100}}%"></view>
+      </view>
+    </view>
+
+    <!-- 题目区域 -->
+    <view wx:if="{{currentQuestion}}" class="question-area">
+      <view class="hiragana-char">{{currentQuestion.char}}</view>
+      <text class="question-hint">请输入对应的罗马音</text>
+    </view>
+
+    <!-- 输入区域 -->
+    <view class="input-area">
+      <input 
+        class="answer-input" 
+        type="text" 
+        value="{{userAnswer}}"
+        placeholder="输入罗马音..."
+        bindinput="onInputAnswer"
+        disabled="{{showResult}}"
+        confirm-type="done"
+        bindconfirm="submitAnswer"
+        focus="{{!showResult}}"
+      />
+    </view>
+
+    <!-- 结果提示 -->
+    <view wx:if="{{showResult}}" class="result-area">
+      <view class="result-message {{resultMessage === '正确！' ? 'correct' : 'wrong'}}">
+        {{resultMessage}}
+      </view>
+      <view class="correct-answer">
+        正确答案：{{correctAnswer}}
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="button-area">
+      <button 
+        class="submit-btn" 
+        bindtap="submitAnswer"
+        disabled="{{showResult || !userAnswer}}"
+      >
+        提交答案
+      </button>
+    </view>
+  </view>
+
+  <!-- 完成界面 -->
+  <view wx:else class="finish-container">
+    <view class="score-area">
+      <text class="score-title">练习完成！</text>
+      <view class="score-circle">
+        <text class="score-number">{{finalScore}}</text>
+        <text class="score-unit">分</text>
+      </view>
+      <view class="score-detail">
+        <text class="detail-text">正确：{{correctCount}} 题</text>
+        <text class="detail-text">错误：{{totalCount - correctCount}} 题</text>
+        <text class="detail-text">总计：{{totalCount}} 题</text>
+      </view>
+    </view>
+
+    <view class="action-buttons">
+      <button class="action-btn primary" bindtap="restart">再来一次</button>
+      <button class="action-btn secondary" bindtap="viewDetails">查看详情</button>
+    </view>
+  </view>
+</view>

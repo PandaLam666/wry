@@ -7,73 +7,73 @@ Page({
   data: {
     // 平假名-清音（あ行到わ行）
     hiraganaBasic: [
-      { char: 'あ', romaji: 'a', audio: '/audio/a.wav' }, { char: 'い', romaji: 'i', audio: '/audio/i.wav' }, { char: 'う', romaji: 'u', audio: '/audio/u.wav' }, { char: 'え', romaji: 'e', audio: '/audio/e.wav' }, { char: 'お', romaji: 'o', audio: '/audio/o.wav' },
-      { char: 'か', romaji: 'ka', audio: '/audio/ka.wav' }, { char: 'き', romaji: 'ki', audio: '/audio/ki.wav' }, { char: 'く', romaji: 'ku', audio: '/audio/ku.wav' }, { char: 'け', romaji: 'ke', audio: '/audio/ke.wav' }, { char: 'こ', romaji: 'ko', audio: '/audio/ko.wav' },
-      { char: 'さ', romaji: 'sa', audio: '/audio/sa.wav' }, { char: 'し', romaji: 'shi', audio: '/audio/shi.wav' }, { char: 'す', romaji: 'su', audio: '/audio/su.wav' }, { char: 'せ', romaji: 'se', audio: '/audio/se.wav' }, { char: 'そ', romaji: 'so', audio: '/audio/so.wav' },
-      { char: 'た', romaji: 'ta', audio: '/audio/ta.wav' }, { char: 'ち', romaji: 'chi', audio: '/audio/chi.wav' }, { char: 'つ', romaji: 'tsu', audio: '/audio/tsu.wav' }, { char: 'て', romaji: 'te', audio: '/audio/te.wav' }, { char: 'と', romaji: 'to', audio: '/audio/to.wav' },
-      { char: 'な', romaji: 'na', audio: '/audio/na.wav' }, { char: 'に', romaji: 'ni', audio: '/audio/ni.wav' }, { char: 'ぬ', romaji: 'nu', audio: '/audio/nu.wav' }, { char: 'ね', romaji: 'ne', audio: '/audio/ne.wav' }, { char: 'の', romaji: 'no', audio: '/audio/no.wav' },
-      { char: 'は', romaji: 'ha', audio: '/audio/ha.wav' }, { char: 'ひ', romaji: 'hi', audio: '/audio/hi.wav' }, { char: 'ふ', romaji: 'fu', audio: '/audio/fu.wav' }, { char: 'へ', romaji: 'he', audio: '/audio/he.wav' }, { char: 'ほ', romaji: 'ho', audio: '/audio/ho.wav' },
-      { char: 'ま', romaji: 'ma', audio: '/audio/ma.wav' }, { char: 'み', romaji: 'mi', audio: '/audio/mi.wav' }, { char: 'む', romaji: 'mu', audio: '/audio/mu.wav' }, { char: 'め', romaji: 'me', audio: '/audio/me.wav' }, { char: 'も', romaji: 'mo', audio: '/audio/mo.wav' },
-      { char: 'や', romaji: 'ya', audio: '/audio/ya.wav' }, { char: 'ゆ', romaji: 'yu', audio: '/audio/yu.wav' }, { char: 'よ', romaji: 'yo', audio: '/audio/yo.wav' },
-      { char: 'ら', romaji: 'ra', audio: '/audio/ra.wav' }, { char: 'り', romaji: 'ri', audio: '/audio/ri.wav' }, { char: 'る', romaji: 'ru', audio: '/audio/ru.wav' }, { char: 'れ', romaji: 're', audio: '/audio/re.wav' }, { char: 'ろ', romaji: 'ro', audio: '/audio/ro.wav' },
-      { char: 'わ', romaji: 'wa', audio: '/audio/wa.wav' }, { char: 'を', romaji: 'wo', audio: '/audio/wo.wav' }, { char: 'ん', romaji: 'n', audio: '/audio/n.wav' }
+      { char: 'あ', romaji: 'a', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/92b49f0d5c644f898db6cfae674334a3.wav' }, { char: 'い', romaji: 'i', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/57d74b57e4924f4daed682349b81e4b4.wav' }, { char: 'う', romaji: 'u', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/9158859b525a4192aad65b02ca33efac.wav' }, { char: 'え', romaji: 'e', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/18f55b8f5d5e42f9bdbe6e692e740c0f.wav' }, { char: 'お', romaji: 'o', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/f2c048b8d51448c5a52b9b8689eb96a5.wav' },
+      { char: 'か', romaji: 'ka', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/7eb84731f3474c4d9803062b8fea719c.wav' }, { char: 'き', romaji: 'ki', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/0d94878118574ad2b1e3e1715df14892.wav' }, { char: 'く', romaji: 'ku', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/652f0066958b41bb962f41a7f2b291e5.wav' }, { char: 'け', romaji: 'ke', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/5063b5caefa741e4a870989a1a6e0b4a.wav' }, { char: 'こ', romaji: 'ko', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/28ef55c2f3a447b689eba61e60853cac.wav' },
+      { char: 'さ', romaji: 'sa', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/b2318f6c804345feaa9c041ce4ffc28a.wav' }, { char: 'し', romaji: 'shi', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/46d32d040109476a8dfd844206bd4ef2.wav' }, { char: 'す', romaji: 'su', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/1962fbc881e34477b4eb23d837bc3c59.wav' }, { char: 'せ', romaji: 'se', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/8b1152313f4342419d21b15aa9912270.wav' }, { char: 'そ', romaji: 'so', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/fa855b74d6354124b2bd50669acd3e88.wav' },
+      { char: 'た', romaji: 'ta', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/4f173d4b86494eeba8ea005ee776953e.wav' }, { char: 'ち', romaji: 'chi', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/1599b7a9802043eda9932df2d8c9baad.wav' }, { char: 'つ', romaji: 'tsu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/09a5de39daf846258205c3ad9249f971.wav' }, { char: 'て', romaji: 'te', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/021f5c9517a1422a91d192e24411c3a4.wav' }, { char: 'と', romaji: 'to', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/90f9c97dafae4511bdab80bb9b7902d1.wav' },
+      { char: 'な', romaji: 'na', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/be8a9076387940eb93d6ead6e80163b6.wav' }, { char: 'に', romaji: 'ni', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/79b78a12c0884146938dc5b59ae1d8bb.wav' }, { char: 'ぬ', romaji: 'nu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/47608ef016264806b74c913cc06e83af.wav' }, { char: 'ね', romaji: 'ne', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/d0cee8a65d3948ee8afcfa0d6ed35540.wav' }, { char: 'の', romaji: 'no', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/e849664396c54f759010f50318a0e98b.wav' },
+      { char: 'は', romaji: 'ha', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/82a052e11a2048509fdcbd7684935ced.wav' }, { char: 'ひ', romaji: 'hi', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/a9888ad4ad2e4fea81fbb31333a497d9.wav' }, { char: 'ふ', romaji: 'fu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/4bbf4d2f71de490f99cdf9688d77e180.wav' }, { char: 'へ', romaji: 'he', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/312e41863b964ddaaef5b1d361e47c2b.wav' }, { char: 'ほ', romaji: 'ho', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/ee17f460948c4d6497776d84cf663b9b.wav' },
+      { char: 'ま', romaji: 'ma', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/9a182b2432b246fe8764e60e40e80b84.wav' }, { char: 'み', romaji: 'mi', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/1cc32eb7614644f7b280a19c30bc9a77.wav' }, { char: 'む', romaji: 'mu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/81dc3541509c43dd8641389c62aebd65.wav' }, { char: 'め', romaji: 'me', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/4467c853acbd4aaf91229ccd694fa7ac.wav' }, { char: 'も', romaji: 'mo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/f125ad6235aa4be1aaa3537c98e2efc5.wav' },
+      { char: 'や', romaji: 'ya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/8d92ec48fef147a3a4f94dcd8dd54192.wav' }, { char: 'ゆ', romaji: 'yu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/819e34adc3e24535bf05f3ecab34bc10.wav' }, { char: 'よ', romaji: 'yo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/d3fac7bdb4a047fd9216e8b02e40727e.wav' },
+      { char: 'ら', romaji: 'ra', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/0ec0187d39694c6080b827bdb3688d19.wav' }, { char: 'り', romaji: 'ri', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/009086a0fe45499ba6067ccc57ae9dd0.wav' }, { char: 'る', romaji: 'ru', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/7e9244ef5d264759879e117a83c8b6d7.wav' }, { char: 'れ', romaji: 're', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/f76b9aec2f7f409f9cb522cfbec4cc37.wav' }, { char: 'ろ', romaji: 'ro', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/81b7e6d67e904409ad22475286fe7889.wav' },
+      { char: 'わ', romaji: 'wa', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/381e451b8c4548e1a0eab1c0120e9865.wav' }, { char: 'を', romaji: 'wo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/f2c048b8d51448c5a52b9b8689eb96a5.wav' }, { char: 'ん', romaji: 'n', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/b815b0a195e445c8b86e9cd1127ccb93.wav' }
     ],
     // 平假名-浊音
     hiraganaDakuten: [
-      { char: 'が', romaji: 'ga', audio: '/audio/ga.wav' }, { char: 'ぎ', romaji: 'gi', audio: '/audio/gi.wav' }, { char: 'ぐ', romaji: 'gu', audio: '/audio/gu.wav' }, { char: 'げ', romaji: 'ge', audio: '/audio/ge.wav' }, { char: 'ご', romaji: 'go', audio: '/audio/go.wav' },
-      { char: 'ざ', romaji: 'za', audio: '/audio/za.wav' }, { char: 'じ', romaji: 'ji', audio: '/audio/ji.wav' }, { char: 'ず', romaji: 'zu', audio: '/audio/zu.wav' }, { char: 'ぜ', romaji: 'ze', audio: '/audio/ze.wav' }, { char: 'ぞ', romaji: 'zo', audio: '/audio/zo.wav' },
-      { char: 'だ', romaji: 'da', audio: '/audio/da.wav' }, { char: 'ぢ', romaji: 'ji', audio: '/audio/ji.wav' }, { char: 'づ', romaji: 'zu', audio: '/audio/zu.wav' }, { char: 'で', romaji: 'de', audio: '/audio/de.wav' }, { char: 'ど', romaji: 'do', audio: '/audio/do.wav' },
-      { char: 'ば', romaji: 'ba', audio: '/audio/ba.wav' }, { char: 'び', romaji: 'bi', audio: '/audio/bi.wav' }, { char: 'ぶ', romaji: 'bu', audio: '/audio/bu.wav' }, { char: 'べ', romaji: 'be', audio: '/audio/be.wav' }, { char: 'ぼ', romaji: 'bo', audio: '/audio/bo.wav' },
-      { char: 'ぱ', romaji: 'pa', audio: '/audio/pa.wav' }, { char: 'ぴ', romaji: 'pi', audio: '/audio/pi.wav' }, { char: 'ぷ', romaji: 'pu', audio: '/audio/pu.wav' }, { char: 'ぺ', romaji: 'pe', audio: '/audio/pe.wav' }, { char: 'ぽ', romaji: 'po', audio: '/audio/po.wav' }
+      { char: 'が', romaji: 'ga', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/ec657929f7ef45b684d0b734351cb450.wav' }, { char: 'ぎ', romaji: 'gi', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/5ef15faa70274c08812dc623b79b37a8.wav' }, { char: 'ぐ', romaji: 'gu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/ecf4587f99d74e1c9bdbb418dae0408f.wav' }, { char: 'げ', romaji: 'ge', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/01cbe83421864915a49668c4951e0713.wav' }, { char: 'ご', romaji: 'go', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/125c5d97c0a349fd87e2b22f4f00b6d4.wav' },
+      { char: 'ざ', romaji: 'za', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/399c63d5b5174507829cc3f228e78e1a.wav' }, { char: 'じ', romaji: 'ji', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/25103fb39690453e958903ca9f93cfdf.wav' }, { char: 'ず', romaji: 'zu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/ffefebe9ea984d3e99366520fb45243e.wav' }, { char: 'ぜ', romaji: 'ze', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/fbc7b81bb7ca4b3ca46c003c6afd96f0.wav' }, { char: 'ぞ', romaji: 'zo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/f098c7d7631648ac87f2bc7b4a6f3d7c.wav' },
+      { char: 'だ', romaji: 'da', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/29442f26730e4bdbabe69f4d6b275af0.wav' }, { char: 'ぢ', romaji: 'ji', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/25103fb39690453e958903ca9f93cfdf.wav' }, { char: 'づ', romaji: 'zu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/ffefebe9ea984d3e99366520fb45243e.wav' }, { char: 'で', romaji: 'de', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/2e44683b734e485e9519188f51f36b3d.wav' }, { char: 'ど', romaji: 'do', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/9b780525a2914712978e584c264949d3.wav' },
+      { char: 'ば', romaji: 'ba', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/ac2ef73d73e746a685d133de79caf58d.wav' }, { char: 'び', romaji: 'bi', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/159b3fa4520048eb88e27c0d102eb9e2.wav' }, { char: 'ぶ', romaji: 'bu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/f378a6efb48049b6a5896294e9f446f9.wav' }, { char: 'べ', romaji: 'be', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/88e6ee02aaba4fe594d505281d8eb57d.wav' }, { char: 'ぼ', romaji: 'bo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/1b3ee615568847469e359bc680cd1ff3.wav' },
+      { char: 'ぱ', romaji: 'pa', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/f365c08a46734f31b65df6dfee3a41e5.wav' }, { char: 'ぴ', romaji: 'pi', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/e2d9bf2e0b5b46f4a08e37e3803df7cb.wav' }, { char: 'ぷ', romaji: 'pu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/6f1e69185245428ebce4a818789354c8.wav' }, { char: 'ぺ', romaji: 'pe', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/a2ba6d152a8e4df284d8bdaf540102cb.wav' }, { char: 'ぽ', romaji: 'po', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/5247125f356d4cdbbe431085c37b8881.wav' }
     ],
     // 平假名-拗音
     hiraganaYouon: [
-      { char: 'きゃ', romaji: 'kya', audio: '/audio/kya.wav' }, { char: 'きゅ', romaji: 'kyu', audio: '/audio/kyu.wav' }, { char: 'きょ', romaji: 'kyo', audio: '/audio/kyo.wav' },
-      { char: 'しゃ', romaji: 'sha', audio: '/audio/sha.wav' }, { char: 'しゅ', romaji: 'shu', audio: '/audio/shu.wav' }, { char: 'しょ', romaji: 'sho', audio: '/audio/sho.wav' },
-      { char: 'ちゃ', romaji: 'cha', audio: '/audio/cha.wav' }, { char: 'ちゅ', romaji: 'chu', audio: '/audio/chu.wav' }, { char: 'ちょ', romaji: 'cho', audio: '/audio/cho.wav' },
-      { char: 'にゃ', romaji: 'nya', audio: '/audio/nya.wav' }, { char: 'にゅ', romaji: 'nyu', audio: '/audio/nyu.wav' }, { char: 'にょ', romaji: 'nyo', audio: '/audio/nyo.wav' },
-      { char: 'ひゃ', romaji: 'hya', audio: '/audio/hya.wav' }, { char: 'ひゅ', romaji: 'hyu', audio: '/audio/hyu.wav' }, { char: 'ひょ', romaji: 'hyo', audio: '/audio/hyo.wav' },
-      { char: 'みゃ', romaji: 'mya', audio: '/audio/mya.wav' }, { char: 'みゅ', romaji: 'myu', audio: '/audio/myu.wav' }, { char: 'みょ', romaji: 'myo', audio: '/audio/myo.wav' },
-      { char: 'りゃ', romaji: 'rya', audio: '/audio/rya.wav' }, { char: 'りゅ', romaji: 'ryu', audio: '/audio/ryu.wav' }, { char: 'りょ', romaji: 'ryo', audio: '/audio/ryo.wav' },
-      { char: 'ぎゃ', romaji: 'gya', audio: '/audio/gya.wav' }, { char: 'ぎゅ', romaji: 'gyu', audio: '/audio/gyu.wav' }, { char: 'ぎょ', romaji: 'gyo', audio: '/audio/gyo.wav' },
-      { char: 'じゃ', romaji: 'ja', audio: '/audio/ja.wav' }, { char: 'じゅ', romaji: 'ju', audio: '/audio/ju.wav' }, { char: 'じょ', romaji: 'jo', audio: '/audio/jo.wav' },
-      { char: 'びゃ', romaji: 'bya', audio: '/audio/bya.wav' }, { char: 'びゅ', romaji: 'byu', audio: '/audio/byu.wav' }, { char: 'びょ', romaji: 'byo', audio: '/audio/byo.wav' },
-      { char: 'ぴゃ', romaji: 'pya', audio: '/audio/pya.wav' }, { char: 'ぴゅ', romaji: 'pyu', audio: '/audio/pyu.wav' }, { char: 'ぴょ', romaji: 'pyo', audio: '/audio/pyo.wav' }
+      { char: 'きゃ', romaji: 'kya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/505d8b960cbc4f97be3f1544512641aa.wav' }, { char: 'きゅ', romaji: 'kyu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/c46be4b9cd36429fb19661f8d54a598a.wav' }, { char: 'きょ', romaji: 'kyo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/a557854e7f3f42ff93aa587a9d6fd671.wav' },
+      { char: 'しゃ', romaji: 'sha', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/06879b132db04ee493b76df0bbb74fe9.wav' }, { char: 'しゅ', romaji: 'shu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/4bb6fa3ad9d540fda6c2e7f629fb3ea5.wav' }, { char: 'しょ', romaji: 'sho', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/da43f60c83e649e7b6f4eeec45ebee2f.wav' },
+      { char: 'ちゃ', romaji: 'cha', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/9a90ad2bc0c4425a9f853de7640db985.wav' }, { char: 'ちゅ', romaji: 'chu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/b80430f6354a434283b921fdac01cd74.wav' }, { char: 'ちょ', romaji: 'cho', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/3f7dd08d85fb4b7f8190dc2f46f29f35.wav' },
+      { char: 'にゃ', romaji: 'nya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/072eeb8ed1f44d44a3001a3f8c8b6e8e.wav' }, { char: 'にゅ', romaji: 'nyu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/6cf915b0ae9643ae95e08ead4edfaa92.wav' }, { char: 'にょ', romaji: 'nyo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/acbf78f880964d5e8221dacf6136fbac.wav' },
+      { char: 'ひゃ', romaji: 'hya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/cc0a244d5fe44f08be3ca8b5e660142b.wav' }, { char: 'ひゅ', romaji: 'hyu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/5907133cd78b4c93931bd77127e1ecc8.wav' }, { char: 'ひょ', romaji: 'hyo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/ac720a635ad84e11af37552b46f3bff5.wav' },
+      { char: 'みゃ', romaji: 'mya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/741cf4a851244a6984e76109bb945cae.wav' }, { char: 'みゅ', romaji: 'myu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/640866c24fe04a3db66937ae4bc49724.wav' }, { char: 'みょ', romaji: 'myo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/5df8e5ac956143888204dfd8eeb923d4.wav' },
+      { char: 'りゃ', romaji: 'rya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/8c220199f65540a7bbb0ebd7d8dd417e.wav' }, { char: 'りゅ', romaji: 'ryu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/25ad35e30b45406982e17e4b1efa9a9b.wav' }, { char: 'りょ', romaji: 'ryo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/864873f0f7bb4b87aa8297962b5593ea.wav' },
+      { char: 'ぎゃ', romaji: 'gya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/68e626d4ec1449e9b572004dd57008e9.wav' }, { char: 'ぎゅ', romaji: 'gyu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/86f11d5c81ec49a58cf2c4259637d2b6.wav' }, { char: 'ぎょ', romaji: 'gyo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/27459d50fd1148709d48c5629cb274cb.wav' },
+      { char: 'じゃ', romaji: 'ja', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/351c3ee0b8a34097aeff537a8e971b4e.wav' }, { char: 'じゅ', romaji: 'ju', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/b1e328afe44f4cd0a608ba854bed8787.wav' }, { char: 'じょ', romaji: 'jo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/e95f36ed201545cc938928075577f2b9.wav' },
+      { char: 'びゃ', romaji: 'bya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/a868885c006247c3a8bba421c931a59e.wav' }, { char: 'びゅ', romaji: 'byu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/9e20f2779fca43dea82b18d959c9ad1a.wav' }, { char: 'びょ', romaji: 'byo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/fcf2b68bcac743668fe8f60147d77fd6.wav' },
+      { char: 'ぴゃ', romaji: 'pya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/15f070a55a4d4633b565c710bd04eba7.wav' }, { char: 'ぴゅ', romaji: 'pyu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/da012ad0f9be48ef90e676acdf602770.wav' }, { char: 'ぴょ', romaji: 'pyo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/f625b8b700534d409086b632d28bbedb.wav' }
     ],
     // 片假名-清音
     katakanaBasic: [
-      { char: 'ア', romaji: 'a', audio: '/audio/a.wav' }, { char: 'イ', romaji: 'i', audio: '/audio/i.wav' }, { char: 'ウ', romaji: 'u', audio: '/audio/u.wav' }, { char: 'エ', romaji: 'e', audio: '/audio/e.wav' }, { char: 'オ', romaji: 'o', audio: '/audio/o.wav' },
-      { char: 'カ', romaji: 'ka', audio: '/audio/ka.wav' }, { char: 'キ', romaji: 'ki', audio: '/audio/ki.wav' }, { char: 'ク', romaji: 'ku', audio: '/audio/ku.wav' }, { char: 'ケ', romaji: 'ke', audio: '/audio/ke.wav' }, { char: 'コ', romaji: 'ko', audio: '/audio/ko.wav' },
-      { char: 'サ', romaji: 'sa', audio: '/audio/sa.wav' }, { char: 'シ', romaji: 'shi', audio: '/audio/shi.wav' }, { char: 'ス', romaji: 'su', audio: '/audio/su.wav' }, { char: 'セ', romaji: 'se', audio: '/audio/se.wav' }, { char: 'ソ', romaji: 'so', audio: '/audio/so.wav' },
-      { char: 'タ', romaji: 'ta', audio: '/audio/ta.wav' }, { char: 'チ', romaji: 'chi', audio: '/audio/chi.wav' }, { char: 'ツ', romaji: 'tsu', audio: '/audio/tsu.wav' }, { char: 'テ', romaji: 'te', audio: '/audio/te.wav' }, { char: 'ト', romaji: 'to', audio: '/audio/to.wav' },
-      { char: 'ナ', romaji: 'na', audio: '/audio/na.wav' }, { char: 'ニ', romaji: 'ni', audio: '/audio/ni.wav' }, { char: 'ヌ', romaji: 'nu', audio: '/audio/nu.wav' }, { char: 'ネ', romaji: 'ne', audio: '/audio/ne.wav' }, { char: 'ノ', romaji: 'no', audio: '/audio/no.wav' },
-      { char: 'ハ', romaji: 'ha', audio: '/audio/ha.wav' }, { char: 'ヒ', romaji: 'hi', audio: '/audio/hi.wav' }, { char: 'フ', romaji: 'fu', audio: '/audio/fu.wav' }, { char: 'ヘ', romaji: 'he', audio: '/audio/he.wav' }, { char: 'ホ', romaji: 'ho', audio: '/audio/ho.wav' },
-      { char: 'マ', romaji: 'ma', audio: '/audio/ma.wav' }, { char: 'ミ', romaji: 'mi', audio: '/audio/mi.wav' }, { char: 'ム', romaji: 'mu', audio: '/audio/mu.wav' }, { char: 'メ', romaji: 'me', audio: '/audio/me.wav' }, { char: 'モ', romaji: 'mo', audio: '/audio/mo.wav' },
-      { char: 'ヤ', romaji: 'ya', audio: '/audio/ya.wav' }, { char: 'ユ', romaji: 'yu', audio: '/audio/yu.wav' }, { char: 'ヨ', romaji: 'yo', audio: '/audio/yo.wav' },
-      { char: 'ラ', romaji: 'ra', audio: '/audio/ra.wav' }, { char: 'リ', romaji: 'ri', audio: '/audio/ri.wav' }, { char: 'ル', romaji: 'ru', audio: '/audio/ru.wav' }, { char: 'レ', romaji: 're', audio: '/audio/re.wav' }, { char: 'ロ', romaji: 'ro', audio: '/audio/ro.wav' },
-      { char: 'ワ', romaji: 'wa', audio: '/audio/wa.wav' }, { char: 'ヲ', romaji: 'wo', audio: '' }, { char: 'ン', romaji: 'n', audio: '/audio/n.wav' }
+      { char: 'ア', romaji: 'a', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/92b49f0d5c644f898db6cfae674334a3.wav' }, { char: 'イ', romaji: 'i', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/57d74b57e4924f4daed682349b81e4b4.wav' }, { char: 'ウ', romaji: 'u', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/9158859b525a4192aad65b02ca33efac.wav' }, { char: 'エ', romaji: 'e', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/18f55b8f5d5e42f9bdbe6e692e740c0f.wav' }, { char: 'オ', romaji: 'o', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/f2c048b8d51448c5a52b9b8689eb96a5.wav' },
+      { char: 'カ', romaji: 'ka', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/7eb84731f3474c4d9803062b8fea719c.wav' }, { char: 'キ', romaji: 'ki', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/0d94878118574ad2b1e3e1715df14892.wav' }, { char: 'ク', romaji: 'ku', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/652f0066958b41bb962f41a7f2b291e5.wav' }, { char: 'ケ', romaji: 'ke', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/5063b5caefa741e4a870989a1a6e0b4a.wav' }, { char: 'コ', romaji: 'ko', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/28ef55c2f3a447b689eba61e60853cac.wav' },
+      { char: 'サ', romaji: 'sa', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/b2318f6c804345feaa9c041ce4ffc28a.wav' }, { char: 'シ', romaji: 'shi', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/46d32d040109476a8dfd844206bd4ef2.wav' }, { char: 'ス', romaji: 'su', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/1962fbc881e34477b4eb23d837bc3c59.wav' }, { char: 'セ', romaji: 'se', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/8b1152313f4342419d21b15aa9912270.wav' }, { char: 'ソ', romaji: 'so', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/fa855b74d6354124b2bd50669acd3e88.wav' },
+      { char: 'タ', romaji: 'ta', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/4f173d4b86494eeba8ea005ee776953e.wav' }, { char: 'チ', romaji: 'chi', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/1599b7a9802043eda9932df2d8c9baad.wav' }, { char: 'ツ', romaji: 'tsu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/09a5de39daf846258205c3ad9249f971.wav' }, { char: 'テ', romaji: 'te', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/021f5c9517a1422a91d192e24411c3a4.wav' }, { char: 'ト', romaji: 'to', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/90f9c97dafae4511bdab80bb9b7902d1.wav' },
+      { char: 'ナ', romaji: 'na', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/be8a9076387940eb93d6ead6e80163b6.wav' }, { char: 'ニ', romaji: 'ni', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/79b78a12c0884146938dc5b59ae1d8bb.wav' }, { char: 'ヌ', romaji: 'nu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/47608ef016264806b74c913cc06e83af.wav' }, { char: 'ネ', romaji: 'ne', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/d0cee8a65d3948ee8afcfa0d6ed35540.wav' }, { char: 'ノ', romaji: 'no', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/e849664396c54f759010f50318a0e98b.wav' },
+      { char: 'ハ', romaji: 'ha', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/82a052e11a2048509fdcbd7684935ced.wav' }, { char: 'ヒ', romaji: 'hi', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/a9888ad4ad2e4fea81fbb31333a497d9.wav' }, { char: 'フ', romaji: 'fu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/4bbf4d2f71de490f99cdf9688d77e180.wav' }, { char: 'ヘ', romaji: 'he', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/312e41863b964ddaaef5b1d361e47c2b.wav' }, { char: 'ホ', romaji: 'ho', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/ee17f460948c4d6497776d84cf663b9b.wav' },
+      { char: 'マ', romaji: 'ma', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/9a182b2432b246fe8764e60e40e80b84.wav' }, { char: 'ミ', romaji: 'mi', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/1cc32eb7614644f7b280a19c30bc9a77.wav' }, { char: 'ム', romaji: 'mu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/81dc3541509c43dd8641389c62aebd65.wav' }, { char: 'メ', romaji: 'me', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/4467c853acbd4aaf91229ccd694fa7ac.wav' }, { char: 'モ', romaji: 'mo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/f125ad6235aa4be1aaa3537c98e2efc5.wav' },
+      { char: 'ヤ', romaji: 'ya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/8d92ec48fef147a3a4f94dcd8dd54192.wav' }, { char: 'ユ', romaji: 'yu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/819e34adc3e24535bf05f3ecab34bc10.wav' }, { char: 'ヨ', romaji: 'yo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/d3fac7bdb4a047fd9216e8b02e40727e.wav' },
+      { char: 'ラ', romaji: 'ra', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/0ec0187d39694c6080b827bdb3688d19.wav' }, { char: 'リ', romaji: 'ri', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/009086a0fe45499ba6067ccc57ae9dd0.wav' }, { char: 'ル', romaji: 'ru', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/7e9244ef5d264759879e117a83c8b6d7.wav' }, { char: 'レ', romaji: 're', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/f76b9aec2f7f409f9cb522cfbec4cc37.wav' }, { char: 'ロ', romaji: 'ro', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/81b7e6d67e904409ad22475286fe7889.wav' },
+      { char: 'ワ', romaji: 'wa', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/381e451b8c4548e1a0eab1c0120e9865.wav' }, { char: 'ヲ', romaji: 'wo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/f2c048b8d51448c5a52b9b8689eb96a5.wav' }, { char: 'ン', romaji: 'n', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/b815b0a195e445c8b86e9cd1127ccb93.wav' }
     ],
     // 片假名-浊音
     katakanaDakuten: [
-      { char: 'ガ', romaji: 'ga', audio: '/audio/ga.wav' }, { char: 'ギ', romaji: 'gi', audio: '/audio/gi.wav' }, { char: 'グ', romaji: 'gu', audio: '/audio/gu.wav' }, { char: 'ゲ', romaji: 'ge', audio: '/audio/ge.wav' }, { char: 'ゴ', romaji: 'go', audio: '/audio/go.wav' },
-      { char: 'ザ', romaji: 'za', audio: '/audio/za.wav' }, { char: 'ジ', romaji: 'ji', audio: '/audio/ji.wav' }, { char: 'ズ', romaji: 'zu', audio: '/audio/zu.wav' }, { char: 'ゼ', romaji: 'ze', audio: '/audio/ze.wav' }, { char: 'ゾ', romaji: 'zo', audio: '/audio/zo.wav' },
-      { char: 'ダ', romaji: 'da', audio: '/audio/da.wav' }, { char: 'ヂ', romaji: 'ji', audio: '/audio/ji.wav' }, { char: 'ヅ', romaji: 'zu', audio: '/audio/zu.wav' }, { char: 'デ', romaji: 'de', audio: '/audio/de.wav' }, { char: 'ド', romaji: 'do', audio: '/audio/do.wav' },
-      { char: 'バ', romaji: 'ba', audio: '/audio/ba.wav' }, { char: 'ビ', romaji: 'bi', audio: '/audio/bi.wav' }, { char: 'ブ', romaji: 'bu', audio: '/audio/bu.wav' }, { char: 'ベ', romaji: 'be', audio: '/audio/be.wav' }, { char: 'ボ', romaji: 'bo', audio: '/audio/bo.wav' },
-      { char: 'パ', romaji: 'pa', audio: '/audio/pa.wav' }, { char: 'ピ', romaji: 'pi', audio: '/audio/pi.wav' }, { char: 'プ', romaji: 'pu', audio: '/audio/pu.wav' }, { char: 'ペ', romaji: 'pe', audio: '/audio/pe.wav' }, { char: 'ポ', romaji: 'po', audio: '/audio/po.wav' }
+      { char: 'ガ', romaji: 'ga', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/ec657929f7ef45b684d0b734351cb450.wav' }, { char: 'ギ', romaji: 'gi', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/5ef15faa70274c08812dc623b79b37a8.wav' }, { char: 'グ', romaji: 'gu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/ecf4587f99d74e1c9bdbb418dae0408f.wav' }, { char: 'ゲ', romaji: 'ge', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/01cbe83421864915a49668c4951e0713.wav' }, { char: 'ゴ', romaji: 'go', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/125c5d97c0a349fd87e2b22f4f00b6d4.wav' },
+      { char: 'ザ', romaji: 'za', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/399c63d5b5174507829cc3f228e78e1a.wav' }, { char: 'ジ', romaji: 'ji', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/25103fb39690453e958903ca9f93cfdf.wav' }, { char: 'ズ', romaji: 'zu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/ffefebe9ea984d3e99366520fb45243e.wav' }, { char: 'ゼ', romaji: 'ze', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/fbc7b81bb7ca4b3ca46c003c6afd96f0.wav' }, { char: 'ゾ', romaji: 'zo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/f098c7d7631648ac87f2bc7b4a6f3d7c.wav' },
+      { char: 'ダ', romaji: 'da', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/29442f26730e4bdbabe69f4d6b275af0.wav' }, { char: 'ヂ', romaji: 'ji', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/25103fb39690453e958903ca9f93cfdf.wav' }, { char: 'ヅ', romaji: 'zu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/ffefebe9ea984d3e99366520fb45243e.wav' }, { char: 'デ', romaji: 'de', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/2e44683b734e485e9519188f51f36b3d.wav' }, { char: 'ド', romaji: 'do', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/9b780525a2914712978e584c264949d3.wav' },
+      { char: 'バ', romaji: 'ba', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/ac2ef73d73e746a685d133de79caf58d.wav' }, { char: 'ビ', romaji: 'bi', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/159b3fa4520048eb88e27c0d102eb9e2.wav' }, { char: 'ブ', romaji: 'bu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/f378a6efb48049b6a5896294e9f446f9.wav' }, { char: 'ベ', romaji: 'be', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/88e6ee02aaba4fe594d505281d8eb57d.wav' }, { char: 'ボ', romaji: 'bo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/1b3ee615568847469e359bc680cd1ff3.wav' },
+      { char: 'パ', romaji: 'pa', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/f365c08a46734f31b65df6dfee3a41e5.wav' }, { char: 'ピ', romaji: 'pi', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/e2d9bf2e0b5b46f4a08e37e3803df7cb.wav' }, { char: 'プ', romaji: 'pu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/6f1e69185245428ebce4a818789354c8.wav' }, { char: 'ペ', romaji: 'pe', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/a2ba6d152a8e4df284d8bdaf540102cb.wav' }, { char: 'ポ', romaji: 'po', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/5247125f356d4cdbbe431085c37b8881.wav' }
     ],
     // 片假名-拗音
     katakanaYouon: [
-      { char: 'キャ', romaji: 'kya', audio: '/audio/kya.wav' }, { char: 'キュ', romaji: 'kyu', audio: '/audio/kyu.wav' }, { char: 'キョ', romaji: 'kyo', audio: '/audio/kyo.wav' },
-      { char: 'シャ', romaji: 'sha', audio: '/audio/sha.wav' }, { char: 'シュ', romaji: 'shu', audio: '/audio/shu.wav' }, { char: 'ショ', romaji: 'sho', audio: '/audio/sho.wav' },
-      { char: 'チャ', romaji: 'cha', audio: '/audio/cha.wav' }, { char: 'チュ', romaji: 'chu', audio: '/audio/chu.wav' }, { char: 'チョ', romaji: 'cho', audio: '/audio/cho.wav' },
-      { char: 'ニャ', romaji: 'nya', audio: '/audio/nya.wav' }, { char: 'ニュ', romaji: 'nyu', audio: '/audio/nyu.wav' }, { char: 'ニョ', romaji: 'nyo', audio: '/audio/nyo.wav' },
-      { char: 'ヒャ', romaji: 'hya', audio: '/audio/hya.wav' }, { char: 'ヒュ', romaji: 'hyu', audio: '/audio/hyu.wav' }, { char: 'ヒョ', romaji: 'hyo', audio: '/audio/hyo.wav' },
-      { char: 'ミャ', romaji: 'mya', audio: '/audio/mya.wav' }, { char: 'ミュ', romaji: 'myu', audio: '/audio/myu.wav' }, { char: 'ミョ', romaji: 'myo', audio: '/audio/myo.wav' },
-      { char: 'リャ', romaji: 'rya', audio: '/audio/rya.wav' }, { char: 'リュ', romaji: 'ryu', audio: '/audio/ryu.wav' }, { char: 'リョ', romaji: 'ryo', audio: '/audio/ryo.wav' },
-      { char: 'ギャ', romaji: 'gya', audio: '/audio/gya.wav' }, { char: 'ギュ', romaji: 'gyu', audio: '/audio/gyu.wav' }, { char: 'ギョ', romaji: 'gyo', audio: '/audio/gyo.wav' },
-      { char: 'ジャ', romaji: 'ja', audio: '/audio/ja.wav' }, { char: 'ジュ', romaji: 'ju', audio: '/audio/ju.wav' }, { char: 'ジョ', romaji: 'jo', audio: '/audio/jo.wav' },
-      { char: 'ビャ', romaji: 'bya', audio: '/audio/bya.wav' }, { char: 'ビュ', romaji: 'byu', audio: '/audio/byu.wav' }, { char: 'ビョ', romaji: 'byo', audio: '/audio/byo.wav' },
-      { char: 'ピャ', romaji: 'pya', audio: '/audio/pya.wav' }, { char: 'ピュ', romaji: 'pyu', audio: '/audio/pyu.wav' }, { char: 'ピョ', romaji: 'pyo', audio: '/audio/pyo.wav' }
+      { char: 'キャ', romaji: 'kya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/505d8b960cbc4f97be3f1544512641aa.wav' }, { char: 'キュ', romaji: 'kyu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/c46be4b9cd36429fb19661f8d54a598a.wav' }, { char: 'キョ', romaji: 'kyo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/a557854e7f3f42ff93aa587a9d6fd671.wav' },
+      { char: 'シャ', romaji: 'sha', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/06879b132db04ee493b76df0bbb74fe9.wav' }, { char: 'シュ', romaji: 'shu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/4bb6fa3ad9d540fda6c2e7f629fb3ea5.wav' }, { char: 'ショ', romaji: 'sho', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/da43f60c83e649e7b6f4eeec45ebee2f.wav' },
+      { char: 'チャ', romaji: 'cha', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/9a90ad2bc0c4425a9f853de7640db985.wav' }, { char: 'チュ', romaji: 'chu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/b80430f6354a434283b921fdac01cd74.wav' }, { char: 'チョ', romaji: 'cho', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/3f7dd08d85fb4b7f8190dc2f46f29f35.wav' },
+      { char: 'ニャ', romaji: 'nya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/072eeb8ed1f44d44a3001a3f8c8b6e8e.wav' }, { char: 'ニュ', romaji: 'nyu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/6cf915b0ae9643ae95e08ead4edfaa92.wav' }, { char: 'ニョ', romaji: 'nyo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/acbf78f880964d5e8221dacf6136fbac.wav' },
+      { char: 'ヒャ', romaji: 'hya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/cc0a244d5fe44f08be3ca8b5e660142b.wav' }, { char: 'ヒュ', romaji: 'hyu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/5907133cd78b4c93931bd77127e1ecc8.wav' }, { char: 'ヒョ', romaji: 'hyo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/ac720a635ad84e11af37552b46f3bff5.wav' },
+      { char: 'ミャ', romaji: 'mya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/741cf4a851244a6984e76109bb945cae.wav' }, { char: 'ミュ', romaji: 'myu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/640866c24fe04a3db66937ae4bc49724.wav' }, { char: 'ミョ', romaji: 'myo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/5df8e5ac956143888204dfd8eeb923d4.wav' },
+      { char: 'リャ', romaji: 'rya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/8c220199f65540a7bbb0ebd7d8dd417e.wav' }, { char: 'リュ', romaji: 'ryu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/25ad35e30b45406982e17e4b1efa9a9b.wav' }, { char: 'リョ', romaji: 'ryo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/864873f0f7bb4b87aa8297962b5593ea.wav' },
+      { char: 'ギャ', romaji: 'gya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/68e626d4ec1449e9b572004dd57008e9.wav' }, { char: 'ギュ', romaji: 'gyu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/86f11d5c81ec49a58cf2c4259637d2b6.wav' }, { char: 'ギョ', romaji: 'gyo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/27459d50fd1148709d48c5629cb274cb.wav' },
+      { char: 'ジャ', romaji: 'ja', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/351c3ee0b8a34097aeff537a8e971b4e.wav' }, { char: 'ジュ', romaji: 'ju', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/b1e328afe44f4cd0a608ba854bed8787.wav' }, { char: 'ジョ', romaji: 'jo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/e95f36ed201545cc938928075577f2b9.wav' },
+      { char: 'ビャ', romaji: 'bya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/a868885c006247c3a8bba421c931a59e.wav' }, { char: 'ビュ', romaji: 'byu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/9e20f2779fca43dea82b18d959c9ad1a.wav' }, { char: 'ビョ', romaji: 'byo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/fcf2b68bcac743668fe8f60147d77fd6.wav' },
+      { char: 'ピャ', romaji: 'pya', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/15f070a55a4d4633b565c710bd04eba7.wav' }, { char: 'ピュ', romaji: 'pyu', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/da012ad0f9be48ef90e676acdf602770.wav' }, { char: 'ピョ', romaji: 'pyo', audio: 'https://qt-xyzoy.oss-cn-beijing.aliyuncs.com/oy/applet/20250325/f625b8b700534d409086b632d28bbedb.wav' }
     ],
     // 当前题目
     currentQuestion: null,
@@ -636,8 +636,31 @@ Page({
   },
 
   // 下载并播放音频
-  downloadAndPlayAudio(audioUrl, normalizedRomaji) {
+  downloadAndPlayAudio(audioUrl, normalizedRomaji, retryCount = 0) {
     const audioCache = this.data.audioCache || {}
+    
+    // 先检查缓存中是否已有本地文件（避免重复下载）
+    const cachedPath = audioCache[normalizedRomaji]
+    if (cachedPath && 
+        !cachedPath.startsWith('http://tmp/') && 
+        !cachedPath.startsWith('http://') && 
+        !cachedPath.startsWith('https://')) {
+      // 缓存中有有效的本地文件，直接播放
+      this.playAudio(cachedPath, normalizedRomaji)
+      return
+    }
+    
+    // 限制重试次数，避免死循环（最多重试2次）
+    if (retryCount >= 2) {
+      wx.hideLoading()
+      wx.showToast({
+        title: '音频加载失败，请稍后重试',
+        icon: 'none',
+        duration: 3000
+      })
+      console.error('音频下载重试次数过多，停止重试:', normalizedRomaji)
+      return
+    }
     
     // 显示加载提示
     wx.showLoading({
@@ -654,7 +677,8 @@ Page({
           const tempFilePath = res.tempFilePath
           const fs = wx.getFileSystemManager()
 
-                    // 保存到本地永久存储（真机上必须保存才能播放）
+          // 保存到本地永久存储（真机上必须保存才能播放）
+          // 先尝试使用 saveFile（标准方法）
           fs.saveFile({
             filePath: tempFilePath,
             success: (saveRes) => {
@@ -673,27 +697,66 @@ Page({
               }, 300)
             },
             fail: (saveErr) => {
-              console.error('保存音频文件失败:', {
+              console.warn('saveFile 失败，尝试使用 readFile + writeFile 方式:', {
                 romaji: normalizedRomaji,
                 tempFilePath: tempFilePath,
                 error: saveErr
               })
               
-              // 真机上临时文件可能无法播放，尝试重新下载
-              wx.showToast({
-                title: '文件保存失败，请重试',
-                icon: 'none',
-                duration: 2000
+              // 如果 saveFile 失败（可能是 http://tmp/ 路径问题），尝试读取文件内容后写入
+              fs.readFile({
+                filePath: tempFilePath,
+                success: (readRes) => {
+                  // 使用用户数据目录保存文件
+                  // 微信小程序中，可以直接使用文件名，系统会自动保存到用户目录
+                  // 或者使用 wx.env.USER_DATA_PATH（如果可用）
+                  let savedFilePath
+                  try {
+                    // 尝试使用 wx.env.USER_DATA_PATH
+                    if (wx.env && wx.env.USER_DATA_PATH) {
+                      savedFilePath = `${wx.env.USER_DATA_PATH}/${normalizedRomaji}_${Date.now()}.wav`
+                    } else {
+                      // 如果不可用，使用相对路径（系统会自动保存到用户目录）
+                      savedFilePath = `${normalizedRomaji}_${Date.now()}.wav`
+                    }
+                  } catch (e) {
+                    // 如果出错，使用相对路径
+                    savedFilePath = `${normalizedRomaji}_${Date.now()}.wav`
+                  }
+                  
+                  // 写入文件（writeFile 会自动创建目录）
+                  fs.writeFile({
+                    filePath: savedFilePath,
+                    data: readRes.data,
+                    success: () => {
+                      // 更新缓存
+                      const newAudioCache = { ...audioCache }
+                      newAudioCache[normalizedRomaji] = savedFilePath
+                      this.setData({
+                        audioCache: newAudioCache
+                      })
+                      
+                      setTimeout(() => {
+                        this.playAudio(savedFilePath, this.data.currentQuestion.romaji || normalizedRomaji)
+                      }, 300)
+                    },
+                    fail: (writeErr) => {
+                      console.error('writeFile 也失败:', writeErr)
+                      // 最后尝试：直接使用临时文件播放
+                      this.fallbackToTempFile(tempFilePath, normalizedRomaji, audioUrl, retryCount)
+                    }
+                  })
+                },
+                fail: (readErr) => {
+                  console.error('readFile 失败:', readErr)
+                  // 如果读取也失败，尝试直接使用临时文件播放
+                  this.fallbackToTempFile(tempFilePath, normalizedRomaji, audioUrl, retryCount)
+                }
               })
-              
-              // 延迟后重新下载
-              setTimeout(() => {
-                console.log('尝试重新下载音频:', normalizedRomaji)
-                this.downloadAndPlayAudio(audioUrl, normalizedRomaji)
-              }, 2000)
             }
           })
         } else {
+          wx.hideLoading()
           wx.showToast({
             title: '下载失败，请重试',
             icon: 'none'
@@ -723,6 +786,31 @@ Page({
         console.error('下载音频失败:', err)
       }
     })
+  },
+
+  // 备用方案：使用临时文件播放（当保存失败时）
+  fallbackToTempFile(tempFilePath, normalizedRomaji, audioUrl, retryCount) {
+    console.log('使用备用方案：尝试直接播放临时文件:', tempFilePath)
+    
+    // 先尝试使用临时文件播放
+    setTimeout(() => {
+      this.playAudio(tempFilePath, normalizedRomaji)
+    }, 200)
+    
+    // 如果重试次数未达到上限，同时尝试重新下载（作为备用方案）
+    if (retryCount < 1) {
+      setTimeout(() => {
+        console.log('尝试重新下载音频 (重试 ' + (retryCount + 1) + '/2):', normalizedRomaji)
+        this.downloadAndPlayAudio(audioUrl, normalizedRomaji, retryCount + 1)
+      }, 1000)
+    } else {
+      // 已达到重试上限，不再重新下载，避免死循环
+      wx.showToast({
+        title: '音频加载失败，请稍后重试',
+        icon: 'none',
+        duration: 2000
+      })
+    }
   },
 
   // 旧的API请求方法（已废弃，保留以防需要）

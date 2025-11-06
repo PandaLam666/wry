@@ -1,0 +1,114 @@
+/* pages/home/home.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 60rpx 40rpx;
+  box-sizing: border-box;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 80rpx;
+  padding-top: 60rpx;
+}
+
+.title {
+  display: block;
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 20rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.section {
+  margin-bottom: 60rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 30rpx;
+  padding-left: 10rpx;
+}
+
+/* 假名类型选择 */
+.script-selector {
+  display: flex;
+  gap: 20rpx;
+  justify-content: space-between;
+}
+
+.script-item {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 40rpx 20rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 4rpx solid transparent;
+}
+
+.script-item.active {
+  border-color: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 6rpx 30rpx rgba(255, 255, 255, 0.3);
+}
+
+.script-char {
+  display: block;
+  font-size: 80rpx;
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 15rpx;
+}
+
+.script-name {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 功能选择 */
+.function-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.function-item {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 50rpx 40rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.function-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.15);
+}
+
+.function-icon {
+  font-size: 60rpx;
+  margin-right: 30rpx;
+}
+
+.function-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+

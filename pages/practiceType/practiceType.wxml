@@ -1,0 +1,31 @@
+<!--pages/practiceType/practiceType.wxml-->
+<view class="container">
+  <!-- 返回首页按钮 -->
+  <view class="header-bar">
+    <view class="back-btn" bindtap="goHome">
+      <text>← 返回首页</text>
+    </view>
+  </view>
+
+  <view class="content">
+    <view class="title-area">
+      <text class="title">选择测试类型</text>
+      <text class="subtitle">选择你要练习的内容</text>
+    </view>
+
+    <!-- 测试类型列表 -->
+    <view class="type-list">
+      <view 
+        class="type-item"
+        wx:for="{{practiceTypes}}"
+        wx:key="id"
+        data-type="{{item.id}}"
+        bindtap="selectPracticeType"
+      >
+        <view class="type-icon">{{item.icon}}</view>
+        <text class="type-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+

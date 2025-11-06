@@ -1,0 +1,54 @@
+<!--pages/home/home.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">日语五十音练习</text>
+    <text class="subtitle">选择假名类型和功能</text>
+  </view>
+
+  <!-- 假名类型选择 -->
+  <view class="section">
+    <text class="section-title">选择假名类型</text>
+    <view class="script-selector">
+      <view 
+        class="script-item {{selectedScript === 'hiragana' ? 'active' : ''}}"
+        data-script="hiragana"
+        bindtap="selectScript"
+      >
+        <text class="script-char">あ</text>
+        <text class="script-name">平假名</text>
+      </view>
+      <view 
+        class="script-item {{selectedScript === 'katakana' ? 'active' : ''}}"
+        data-script="katakana"
+        bindtap="selectScript"
+      >
+        <text class="script-char">ア</text>
+        <text class="script-name">片假名</text>
+      </view>
+      <view 
+        class="script-item {{selectedScript === 'both' ? 'active' : ''}}"
+        data-script="both"
+        bindtap="selectScript"
+      >
+        <text class="script-char">あ/ア</text>
+        <text class="script-name">平片对比</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能选择 -->
+  <view class="section">
+    <text class="section-title">选择功能</text>
+    <view class="function-selector">
+      <view class="function-item" bindtap="viewChart">
+        <text class="function-icon">📋</text>
+        <text class="function-name">查看五十音图</text>
+      </view>
+      <view class="function-item" bindtap="startPractice">
+        <text class="function-icon">✏️</text>
+        <text class="function-name">开始测试</text>
+      </view>
+    </view>
+  </view>
+</view>
+

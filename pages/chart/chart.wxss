@@ -1,0 +1,129 @@
+/* pages/chart/chart.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx;
+  box-sizing: border-box;
+}
+
+/* 头部返回栏 */
+.header-bar {
+  margin-bottom: 30rpx;
+}
+
+.back-btn {
+  display: inline-block;
+  padding: 15rpx 30rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 30rpx;
+  color: #fff;
+  font-size: 28rpx;
+}
+
+.back-btn:active {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 标签切换 */
+.tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 10rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  border-radius: 15rpx;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  font-weight: bold;
+}
+
+/* 图表容器 */
+.chart-container {
+  height: calc(100vh - 350rpx);
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+}
+
+.chart-table {
+  width: 100%;
+}
+
+.chart-row {
+  display: flex;
+  margin-bottom: 15rpx;
+}
+
+.chart-row:last-child {
+  margin-bottom: 0;
+}
+
+.chart-cell {
+  flex: 1;
+  min-height: 120rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  margin: 0 5rpx;
+  border-radius: 10rpx;
+  padding: 15rpx 5rpx;
+  box-sizing: border-box;
+}
+
+.chart-cell.empty {
+  background: transparent;
+}
+
+.chart-cell.header-cell,
+.chart-cell.row-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  font-weight: bold;
+  font-size: 24rpx;
+}
+
+.both-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.char-main {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5rpx;
+}
+
+.char-sub {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 5rpx;
+}
+
+.romaji {
+  font-size: 20rpx;
+  color: #999;
+  margin-top: 5rpx;
+}
+

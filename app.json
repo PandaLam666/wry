@@ -1,6 +1,9 @@
 {
   "pages": [
-    "pages/index/index"
+    "pages/home/home",
+    "pages/practiceType/practiceType",
+    "pages/practice/practice",
+    "pages/chart/chart"
   ],
   "window": {
     "backgroundTextStyle": "light",
@@ -11,3 +14,4 @@
   "style": "v2",
   "sitemapLocation": "sitemap.json"
 }
+

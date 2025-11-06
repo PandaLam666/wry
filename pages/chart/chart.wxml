@@ -1,0 +1,97 @@
+<!--pages/chart/chart.wxml-->
+<view class="container">
+  <!-- 返回首页按钮 -->
+  <view class="header-bar">
+    <view class="back-btn" bindtap="goHome">
+      <text>← 返回首页</text>
+    </view>
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="tabs">
+    <view 
+      class="tab-item {{currentTab === 'basic' ? 'active' : ''}}"
+      data-tab="basic"
+      bindtap="switchTab"
+    >
+      清音
+    </view>
+    <view 
+      class="tab-item {{currentTab === 'dakuten' ? 'active' : ''}}"
+      data-tab="dakuten"
+      bindtap="switchTab"
+    >
+      浊音
+    </view>
+    <view 
+      class="tab-item {{currentTab === 'youon' ? 'active' : ''}}"
+      data-tab="youon"
+      bindtap="switchTab"
+    >
+      拗音
+    </view>
+  </view>
+
+  <!-- 五十音图表 -->
+  <scroll-view class="chart-container" scroll-y>
+    <view class="chart-table">
+      <!-- 表头 -->
+      <view class="chart-row header-row">
+        <view class="chart-cell header-cell"></view>
+        <view class="chart-cell header-cell">あ段</view>
+        <view class="chart-cell header-cell">い段</view>
+        <view class="chart-cell header-cell">う段</view>
+        <view class="chart-cell header-cell">え段</view>
+        <view class="chart-cell header-cell">お段</view>
+      </view>
+      
+      <!-- 数据行 - 平假名 -->
+      <block wx:if="{{script === 'hiragana'}}">
+        <block wx:for="{{currentTab === 'basic' ? hiraganaBasic : currentTab === 'dakuten' ? hiraganaDakuten : hiraganaYouon}}" wx:key="index" wx:for-item="row" wx:for-index="rowIndex">
+          <view class="chart-row">
+            <view class="chart-cell row-header"></view>
+            <view wx:for="{{row}}" wx:for-item="cell" wx:key="cellIndex" class="chart-cell {{cell.char ? '' : 'empty'}}">
+              <view wx:if="{{cell.char}}">
+                <text class="char-main">{{cell.char}}</text>
+                <text class="romaji" wx:if="{{cell.romaji}}">{{cell.romaji}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+      </block>
+      
+      <!-- 数据行 - 片假名 -->
+      <block wx:elif="{{script === 'katakana'}}">
+        <block wx:for="{{currentTab === 'basic' ? katakanaBasic : currentTab === 'dakuten' ? katakanaDakuten : katakanaYouon}}" wx:key="index" wx:for-item="row" wx:for-index="rowIndex">
+          <view class="chart-row">
+            <view class="chart-cell row-header"></view>
+            <view wx:for="{{row}}" wx:for-item="cell" wx:key="cellIndex" class="chart-cell {{cell.char ? '' : 'empty'}}">
+              <view wx:if="{{cell.char}}">
+                <text class="char-main">{{cell.char}}</text>
+                <text class="romaji" wx:if="{{cell.romaji}}">{{cell.romaji}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+      </block>
+      
+      <!-- 数据行 - 平片对比 -->
+      <block wx:else>
+        <block wx:for="{{currentTab === 'basic' ? hiraganaBasic : currentTab === 'dakuten' ? hiraganaDakuten : hiraganaYouon}}" wx:key="index" wx:for-item="row" wx:for-index="rowIndex">
+          <view class="chart-row">
+            <view class="chart-cell row-header">
+              <text>平/片</text>
+            </view>
+            <view wx:for="{{row}}" wx:for-item="cell" wx:key="cellIndex" class="chart-cell {{cell.char ? '' : 'empty'}}">
+              <view wx:if="{{cell.char}}">
+                <text class="char-main">{{cell.char}}</text>
+                <text class="char-sub">{{currentTab === 'basic' ? (katakanaBasic[rowIndex] && katakanaBasic[rowIndex][cellIndex] ? katakanaBasic[rowIndex][cellIndex].char : '') : currentTab === 'dakuten' ? (katakanaDakuten[rowIndex] && katakanaDakuten[rowIndex][cellIndex] ? katakanaDakuten[rowIndex][cellIndex].char : '') : (katakanaYouon[rowIndex] && katakanaYouon[rowIndex][cellIndex] ? katakanaYouon[rowIndex][cellIndex].char : '')}}</text>
+                <text class="romaji" wx:if="{{cell.romaji}}">{{cell.romaji}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+      </block>
+    </view>
+  </scroll-view>
+</view>

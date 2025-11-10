@@ -5,7 +5,7 @@ Page({
     practiceTypes: [
       { id: 'basic', name: '基本五十音', icon: 'あ' },
       { id: 'dakuten', name: '浊音', icon: 'が' },
-      { id: 'youon', name: '拗音', icon: 'きゃ' },
+      { id: 'youon', name: '拗音', icon: ['き', 'ゃ'] },
       { id: 'all', name: '全部混合', icon: '全' }
     ]
   },

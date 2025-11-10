@@ -3,6 +3,8 @@
 // 1. 登录微信公众平台 -> 开发 -> 开发管理 -> 开发设置
 // 2. 在"服务器域名"中配置 request合法域名：https://qtoyservice.xdf.cn
 // 3. 在"服务器域名"中配置 downloadFile合法域名：https://qtoyservice.xdf.cn（如果音频文件在其他域名）
+const audioPlayer = require('../../utils/audioPlayer.js')
+
 Page({
   data: {
     // 平假名-清音（あ行到わ行）
@@ -405,14 +407,31 @@ Page({
     }
 
     const question = this.data.questions[this.data.currentIndex]
+    
+    // 初始化显示字符和翻转状态
+    // 如果题目有hiragana和katakana字段，根据question.char来判断初始显示的是哪个
+    let initialDisplayChar = question.char
+    let initialIsFlipped = false
+    
+    if (question.hiragana && question.katakana) {
+      // 如果question.char是平假名，初始显示平假名；如果是片假名，初始显示片假名
+      if (question.char === question.katakana) {
+        initialDisplayChar = question.katakana
+        initialIsFlipped = true // 显示片假名时，isFlipped为true
+      } else {
+        initialDisplayChar = question.hiragana
+        initialIsFlipped = false // 显示平假名时，isFlipped为false
+      }
+    }
+    
     this.setData({
       currentQuestion: question,
       userAnswer: '',
       showResult: false,
       resultMessage: '',
       correctAnswer: '',
-      isFlipped: false,
-      displayChar: question.char
+      isFlipped: initialIsFlipped,
+      displayChar: initialDisplayChar
     })
   },
 
@@ -421,13 +440,20 @@ Page({
     const question = this.data.currentQuestion
     if (!question) return
     
+    // 获取当前显示的字符
+    const currentDisplayChar = this.data.displayChar || question.char
+    
     // 如果题目有对应的平假名和片假名，则翻转
     if (question.hiragana && question.katakana) {
-      const isFlipped = !this.data.isFlipped
-      const displayChar = isFlipped ? question.katakana : question.hiragana
+      // 判断当前显示的是平假名还是片假名
+      const isCurrentlyHiragana = currentDisplayChar === question.hiragana
+      
+      // 如果当前显示的是平假名，翻转后显示片假名；反之亦然
+      const newDisplayChar = isCurrentlyHiragana ? question.katakana : question.hiragana
+      
       this.setData({
-        isFlipped: isFlipped,
-        displayChar: displayChar
+        isFlipped: !isCurrentlyHiragana, // 如果显示片假名，isFlipped为true
+        displayChar: newDisplayChar
       })
     } else {
       // 如果当前题目没有对应的平假名或片假名，尝试动态查找
@@ -442,16 +468,22 @@ Page({
                            findHiragana(this.data.hiraganaYouon)
       
       if (katakanaMatch && hiraganaMatch) {
-        const isFlipped = !this.data.isFlipped
-        // 判断当前显示的是平假名还是片假名（基于原始字符或当前显示字符）
-        const currentChar = this.data.displayChar || question.char
-        const isHiragana = currentChar === hiraganaMatch.char
-        const displayChar = isFlipped ? 
-                           (isHiragana ? katakanaMatch.char : hiraganaMatch.char) :
-                           (isHiragana ? hiraganaMatch.char : katakanaMatch.char)
+        // 判断当前显示的是平假名还是片假名
+        const isCurrentlyHiragana = currentDisplayChar === hiraganaMatch.char
+        
+        // 如果当前显示的是平假名，翻转后显示片假名；反之亦然
+        const newDisplayChar = isCurrentlyHiragana ? katakanaMatch.char : hiraganaMatch.char
+        
         this.setData({
-          isFlipped: isFlipped,
-          displayChar: displayChar
+          isFlipped: !isCurrentlyHiragana, // 如果显示片假名，isFlipped为true
+          displayChar: newDisplayChar
+        })
+      } else {
+        // 如果找不到对应的字符，提示用户
+        wx.showToast({
+          title: '该字符无法翻转',
+          icon: 'none',
+          duration: 1500
         })
       }
     }
@@ -473,344 +505,22 @@ Page({
       return
     }
 
-          const normalizedRomaji = romaji.toLowerCase().trim()
-      const audioCache = this.data.audioCache || {}
-
-      // 先检查缓存中是否已有本地文件（排除临时路径和网络URL）
-      const cachedPath = audioCache[normalizedRomaji]
-      if (cachedPath && 
-          !cachedPath.startsWith('http://tmp/') && 
-          !cachedPath.startsWith('http://') && 
-          !cachedPath.startsWith('https://')) {
-        // 缓存中有有效的本地文件，直接播放
-        this.playAudio(cachedPath, romaji)
-        return
-      }
-      
-      // 如果缓存中是临时路径，清除缓存并重新下载
-      if (cachedPath && cachedPath.startsWith('http://tmp/')) {
-        console.warn('缓存中的临时路径无效，清除并重新下载:', normalizedRomaji)
-        const newAudioCache = { ...audioCache }
-        delete newAudioCache[normalizedRomaji]
-        this.setData({
-          audioCache: newAudioCache
-        })
-      }
-
     // 从question.audio获取音频URL（已直接配置在数据中）
-    let audioUrl = question.audio
+    const audioUrl = question.audio
 
-    if (!audioUrl) {
-      wx.showToast({
-        title: '暂无音频',
-        icon: 'none',
-        duration: 1500
-      })
-      console.warn('音频未配置:', romaji)
-      return
-    }
-
-    // 如果是网络URL，下载到缓存并播放
-    if (audioUrl.startsWith('http://') || audioUrl.startsWith('https://')) {
-      this.downloadAndPlayAudio(audioUrl, normalizedRomaji)
-    } else {
-      // 如果是本地文件路径，直接播放
-      this.playAudio(audioUrl, romaji)
-    }
+    // 使用公共音频播放工具，传入 audioUrl（如果存在）
+    audioPlayer.playAudio(this, romaji, audioUrl)
   },
 
-      // 播放音频
-    playAudio(audioPath, romaji) {
-      if (!audioPath) {
-        console.error('音频路径为空', romaji)
-        wx.showToast({
-          title: '音频路径无效',
-          icon: 'none'
-        })
-        return
-      }
-
-      // 如果之前有音频正在播放，先销毁
-      if (this.currentAudioContext) {
-        try {
-          this.currentAudioContext.stop()
-        } catch (e) {
-          console.warn('销毁上一个音频上下文失败', e)
-        }
-      }
-
-      // 真机上临时文件路径（http://tmp/）可能无法播放，需要重新下载
-      // if (audioPath.startsWith('http://tmp/')) {
-      //   console.warn('检测到临时文件路径，需要重新下载:', audioPath)
-      //   // 尝试从question中获取原始URL重新下载
-      //   const question = this.data.currentQuestion
-      //   if (question && question.audio) {
-      //     const normalizedRomaji = (question.romaji || '').toLowerCase().trim()
-      //     this.downloadAndPlayAudio(question.audio, normalizedRomaji)
-      //     return
-      //   } else {
-      //     wx.showToast({
-      //       title: '音频文件无效，请重试',
-      //       icon: 'none'
-      //     })
-      //     return
-      //   }
-      // }
-
-      const audioContext = wx.createInnerAudioContext()
-      this.currentAudioContext = audioContext
-      
-      const finalPath = audioPath
-      audioContext.src = finalPath
-      audioContext.autoplay = true
-    
-    // 在iOS系统中，设置obeyMuteSwitch为false，允许在静音时也能播放
-    // 参考：https://developers.weixin.qq.com/community/develop/doc/0002aacd44481009a867e32b75b409
-    audioContext.obeyMuteSwitch = false
-    
-    // 设置音量（0-1之间），确保音量不为0
-    audioContext.volume = 1
-    
-    audioContext.onPlay(() => {
-      console.log('开始播放语音:', romaji)
-    })
-    
-    audioContext.onError((res) => {
-      console.error('播放语音失败:', {
-        romaji: romaji,
-        audioPath: finalPath,
-        errCode: res.errCode,
-        errMsg: res.errMsg,
-        fullError: res
-      })
-      
-      audioContext.destroy()
-      this.currentAudioContext = null
-      
-      let errorMsg = '播放失败，请重试'
-      // 根据错误码给出更具体的提示
-      if (res.errCode === 10001) {
-        errorMsg = '系统错误，请重启小程序'
-      } else if (res.errCode === 10002) {
-        errorMsg = '网络错误，请检查网络连接'
-      } else if (res.errCode === 10003) {
-        errorMsg = '文件错误，文件可能已损坏或不存在'
-        // 真机上可能是文件路径问题，尝试提示重新下载
-        if (finalPath.startsWith('http://tmp/') || finalPath.startsWith('wxfile://')) {
-          console.warn('可能是文件路径问题，建议清除缓存后重新下载')
-        }
-      } else if (res.errCode === 10004) {
-        errorMsg = '格式错误，不支持该音频格式'
-      } else if (res.errMsg) {
-        const errMsgStr = res.errMsg.toString()
-        if (errMsgStr.includes('decode')) {
-          errorMsg = '音频解码失败，文件格式可能不正确'
-        } else if (errMsgStr.includes('not found') || errMsgStr.includes('不存在')) {
-          errorMsg = '音频文件不存在，请重新下载'
-        } else if (errMsgStr.includes('permission') || errMsgStr.includes('权限')) {
-          errorMsg = '没有播放权限，请检查设备设置'
-        } else {
-          errorMsg = '播放失败: ' + errMsgStr
-        }
-      }
-      
-      wx.showToast({
-        title: errorMsg,
-        icon: 'none',
-        duration: 3000
-      })
-    })
-    
-    audioContext.onEnded(() => {
-      audioContext.destroy()
-      if (this.currentAudioContext === audioContext) {
-        this.currentAudioContext = null
-      }
-    })
-
-    audioContext.onStop(() => {
-      if (this.currentAudioContext === audioContext) {
-        this.currentAudioContext = null
-      }
-    })
+  // 播放音频（使用公共工具）
+  playAudio(audioPath, romaji) {
+    audioPlayer.playAudioFile(this, audioPath, romaji)
   },
 
-  // 下载并播放音频
+  // 下载并播放音频（使用公共工具）
   downloadAndPlayAudio(audioUrl, normalizedRomaji, retryCount = 0) {
-    const audioCache = this.data.audioCache || {}
-    
-    // 先检查缓存中是否已有本地文件（避免重复下载）
-    const cachedPath = audioCache[normalizedRomaji]
-    if (cachedPath && 
-        !cachedPath.startsWith('http://tmp/') && 
-        !cachedPath.startsWith('http://') && 
-        !cachedPath.startsWith('https://')) {
-      // 缓存中有有效的本地文件，直接播放
-      this.playAudio(cachedPath, normalizedRomaji)
-      return
-    }
-    
-    // 限制重试次数，避免死循环（最多重试2次）
-    if (retryCount >= 2) {
-      wx.hideLoading()
-      wx.showToast({
-        title: '音频加载失败，请稍后重试',
-        icon: 'none',
-        duration: 3000
-      })
-      console.error('音频下载重试次数过多，停止重试:', normalizedRomaji)
-      return
-    }
-    
-    // 显示加载提示
-    wx.showLoading({
-      title: '加载音频中...',
-      mask: true
-    })
-
-    // 直接下载音频文件（URL已从数据结构中获取）
-    wx.downloadFile({
-      url: audioUrl,
-      success: (res) => {
-        wx.hideLoading()
-        if (res.statusCode === 200) {
-          const tempFilePath = res.tempFilePath
-          const fs = wx.getFileSystemManager()
-
-          // 保存到本地永久存储（真机上必须保存才能播放）
-          // 先尝试使用 saveFile（标准方法）
-          fs.saveFile({
-            filePath: tempFilePath,
-            success: (saveRes) => {
-              // 更新缓存
-              const newAudioCache = { ...audioCache }
-              const savedFilePath = saveRes.savedFilePath
-              newAudioCache[normalizedRomaji] = savedFilePath
-              this.setData({
-                audioCache: newAudioCache
-              })
-              
-              // 在真机上，需要延迟更长时间确保文件系统同步完成
-              // 根据官方文档，文件保存后需要等待文件系统就绪
-              setTimeout(() => {
-                this.playAudio(savedFilePath, this.data.currentQuestion.romaji || normalizedRomaji)
-              }, 300)
-            },
-            fail: (saveErr) => {
-              console.warn('saveFile 失败，尝试使用 readFile + writeFile 方式:', {
-                romaji: normalizedRomaji,
-                tempFilePath: tempFilePath,
-                error: saveErr
-              })
-              
-              // 如果 saveFile 失败（可能是 http://tmp/ 路径问题），尝试读取文件内容后写入
-              fs.readFile({
-                filePath: tempFilePath,
-                success: (readRes) => {
-                  // 使用用户数据目录保存文件
-                  // 微信小程序中，可以直接使用文件名，系统会自动保存到用户目录
-                  // 或者使用 wx.env.USER_DATA_PATH（如果可用）
-                  let savedFilePath
-                  try {
-                    // 尝试使用 wx.env.USER_DATA_PATH
-                    if (wx.env && wx.env.USER_DATA_PATH) {
-                      savedFilePath = `${wx.env.USER_DATA_PATH}/${normalizedRomaji}_${Date.now()}.wav`
-                    } else {
-                      // 如果不可用，使用相对路径（系统会自动保存到用户目录）
-                      savedFilePath = `${normalizedRomaji}_${Date.now()}.wav`
-                    }
-                  } catch (e) {
-                    // 如果出错，使用相对路径
-                    savedFilePath = `${normalizedRomaji}_${Date.now()}.wav`
-                  }
-                  
-                  // 写入文件（writeFile 会自动创建目录）
-                  fs.writeFile({
-                    filePath: savedFilePath,
-                    data: readRes.data,
-                    success: () => {
-                      // 更新缓存
-                      const newAudioCache = { ...audioCache }
-                      newAudioCache[normalizedRomaji] = savedFilePath
-                      this.setData({
-                        audioCache: newAudioCache
-                      })
-                      
-                      setTimeout(() => {
-                        this.playAudio(savedFilePath, this.data.currentQuestion.romaji || normalizedRomaji)
-                      }, 300)
-                    },
-                    fail: (writeErr) => {
-                      console.error('writeFile 也失败:', writeErr)
-                      // 最后尝试：直接使用临时文件播放
-                      this.fallbackToTempFile(tempFilePath, normalizedRomaji, audioUrl, retryCount)
-                    }
-                  })
-                },
-                fail: (readErr) => {
-                  console.error('readFile 失败:', readErr)
-                  // 如果读取也失败，尝试直接使用临时文件播放
-                  this.fallbackToTempFile(tempFilePath, normalizedRomaji, audioUrl, retryCount)
-                }
-              })
-            }
-          })
-        } else {
-          wx.hideLoading()
-          wx.showToast({
-            title: '下载失败，请重试',
-            icon: 'none'
-          })
-          console.error('下载音频失败，状态码:', res.statusCode)
-        }
-      },
-      fail: (err) => {
-        wx.hideLoading()
-        let errorMsg = '下载失败，请检查网络'
-        
-        // 如果是域名校验错误，给出更明确的提示
-        if (err.errMsg && err.errMsg.includes('downloadFile:fail')) {
-          if (err.errMsg.includes('域名')) {
-            errorMsg = '请在开发工具中关闭域名校验：详情->本地设置->不校验合法域名'
-            console.error('域名校验错误:', err)
-          } else {
-            errorMsg = '下载失败：' + (err.errMsg || '未知错误')
-          }
-        }
-        
-        wx.showToast({
-          title: errorMsg,
-          icon: 'none',
-          duration: 3000
-        })
-        console.error('下载音频失败:', err)
-      }
-    })
-  },
-
-  // 备用方案：使用临时文件播放（当保存失败时）
-  fallbackToTempFile(tempFilePath, normalizedRomaji, audioUrl, retryCount) {
-    console.log('使用备用方案：尝试直接播放临时文件:', tempFilePath)
-    
-    // 先尝试使用临时文件播放
-    setTimeout(() => {
-      this.playAudio(tempFilePath, normalizedRomaji)
-    }, 200)
-    
-    // 如果重试次数未达到上限，同时尝试重新下载（作为备用方案）
-    if (retryCount < 1) {
-      setTimeout(() => {
-        console.log('尝试重新下载音频 (重试 ' + (retryCount + 1) + '/2):', normalizedRomaji)
-        this.downloadAndPlayAudio(audioUrl, normalizedRomaji, retryCount + 1)
-      }, 1000)
-    } else {
-      // 已达到重试上限，不再重新下载，避免死循环
-      wx.showToast({
-        title: '音频加载失败，请稍后重试',
-        icon: 'none',
-        duration: 2000
-      })
-    }
+    const romaji = this.data.currentQuestion ? this.data.currentQuestion.romaji : normalizedRomaji
+    audioPlayer.downloadAndPlayAudio(this, audioUrl, normalizedRomaji, romaji, retryCount)
   },
 
   // 旧的API请求方法（已废弃，保留以防需要）
@@ -993,17 +703,19 @@ Page({
       correctCount: isCorrect ? this.data.correctCount + 1 : this.data.correctCount
     })
 
-    // 1.5秒后自动进入下一题
-    setTimeout(() => {
-      if (this.data.currentIndex < this.data.questions.length - 1) {
-        this.setData({
-          currentIndex: this.data.currentIndex + 1
-        })
-        this.nextQuestion()
-      } else {
-        this.finishPractice()
-      }
-    }, 1500)
+    // 不再自动跳转，等待用户点击"下一题"按钮
+  },
+
+  // 手动进入下一题
+  goToNextQuestion() {
+    if (this.data.currentIndex < this.data.questions.length - 1) {
+      this.setData({
+        currentIndex: this.data.currentIndex + 1
+      })
+      this.nextQuestion()
+    } else {
+      this.finishPractice()
+    }
   },
 
   // 完成练习

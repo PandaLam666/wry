@@ -1,8 +1,14 @@
 // pages/chart/chart.js
+const audioPlayer = require('../../utils/audioPlayer.js')
+
 Page({
   data: {
     script: 'hiragana', // 'hiragana', 'katakana', 'both'
     currentTab: 'basic', // 'basic', 'dakuten', 'youon'
+    // 音频缓存（key: romaji, value: 本地文件路径）
+    audioCache: {},
+    // 当前音频上下文
+    currentAudioContext: null,
     
     // 平假名-清音
     hiraganaBasic: [
@@ -233,6 +239,18 @@ Page({
     } else {
       return this.data[`${script}${currentTab.charAt(0).toUpperCase() + currentTab.slice(1)}`]
     }
+  },
+
+  // 播放音频（点击音标时调用）
+  playAudio(e) {
+    const romaji = e.currentTarget.dataset.romaji
+    
+    if (!romaji) {
+      return
+    }
+
+    // 使用公共音频播放工具
+    audioPlayer.playAudio(this, romaji)
   }
 })
 

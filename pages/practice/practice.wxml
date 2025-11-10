@@ -1,10 +1,8 @@
 <!--pages/practice/practice.wxml-->
 <view class="container">
   <!-- 返回首页按钮 -->
-  <view class="header-bar">
-    <view class="back-btn" bindtap="goHome">
-      <text>← 返回首页</text>
-    </view>
+  <view class="back-btn" bindtap="goHome">
+    <text class="back-arrow">←</text>
   </view>
 
   <!-- 练习界面 -->
@@ -57,16 +55,25 @@
       <view class="correct-answer">
         正确答案：{{correctAnswer}}
       </view>
+      <!-- 下一题按钮 -->
+      <view class="button-area">
+        <button 
+          class="next-btn" 
+          bindtap="goToNextQuestion"
+        >
+          下一题
+        </button>
+      </view>
     </view>
 
     <!-- 提交按钮 -->
-    <view class="button-area">
+    <view wx:if="{{!showResult}}" class="button-area">
       <button 
         class="submit-btn" 
         bindtap="submitAnswer"
-        disabled="{{showResult || !userAnswer}}"
+        disabled="{{!userAnswer}}"
       >
-        提交答案
+        提交
       </button>
     </view>
   </view>

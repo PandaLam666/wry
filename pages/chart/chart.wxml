@@ -1,10 +1,8 @@
 <!--pages/chart/chart.wxml-->
 <view class="container">
   <!-- 返回首页按钮 -->
-  <view class="header-bar">
-    <view class="back-btn" bindtap="goHome">
-      <text>← 返回首页</text>
-    </view>
+  <view class="back-btn" bindtap="goHome">
+    <text class="back-arrow">←</text>
   </view>
 
   <!-- 标签切换 -->
@@ -35,22 +33,11 @@
   <!-- 五十音图表 -->
   <scroll-view class="chart-container" scroll-y>
     <view class="chart-table">
-      <!-- 表头 -->
-      <view class="chart-row header-row">
-        <view class="chart-cell header-cell"></view>
-        <view class="chart-cell header-cell">あ段</view>
-        <view class="chart-cell header-cell">い段</view>
-        <view class="chart-cell header-cell">う段</view>
-        <view class="chart-cell header-cell">え段</view>
-        <view class="chart-cell header-cell">お段</view>
-      </view>
-      
       <!-- 数据行 - 平假名 -->
       <block wx:if="{{script === 'hiragana'}}">
         <block wx:for="{{currentTab === 'basic' ? hiraganaBasic : currentTab === 'dakuten' ? hiraganaDakuten : hiraganaYouon}}" wx:key="index" wx:for-item="row" wx:for-index="rowIndex">
           <view class="chart-row">
-            <view class="chart-cell row-header"></view>
-            <view wx:for="{{row}}" wx:for-item="cell" wx:key="cellIndex" class="chart-cell {{cell.char ? '' : 'empty'}}">
+            <view wx:for="{{row}}" wx:for-item="cell" wx:key="cellIndex" class="chart-cell {{cell.char ? '' : 'empty'}}" bindtap="playAudio" data-romaji="{{cell.romaji}}">
               <view wx:if="{{cell.char}}">
                 <text class="char-main">{{cell.char}}</text>
                 <text class="romaji" wx:if="{{cell.romaji}}">{{cell.romaji}}</text>
@@ -65,7 +52,7 @@
         <block wx:for="{{currentTab === 'basic' ? katakanaBasic : currentTab === 'dakuten' ? katakanaDakuten : katakanaYouon}}" wx:key="index" wx:for-item="row" wx:for-index="rowIndex">
           <view class="chart-row">
             <view class="chart-cell row-header"></view>
-            <view wx:for="{{row}}" wx:for-item="cell" wx:key="cellIndex" class="chart-cell {{cell.char ? '' : 'empty'}}">
+            <view wx:for="{{row}}" wx:for-item="cell" wx:key="cellIndex" class="chart-cell {{cell.char ? '' : 'empty'}}" bindtap="playAudio" data-romaji="{{cell.romaji}}">
               <view wx:if="{{cell.char}}">
                 <text class="char-main">{{cell.char}}</text>
                 <text class="romaji" wx:if="{{cell.romaji}}">{{cell.romaji}}</text>
@@ -79,10 +66,7 @@
       <block wx:else>
         <block wx:for="{{currentTab === 'basic' ? hiraganaBasic : currentTab === 'dakuten' ? hiraganaDakuten : hiraganaYouon}}" wx:key="index" wx:for-item="row" wx:for-index="rowIndex">
           <view class="chart-row">
-            <view class="chart-cell row-header">
-              <text>平/片</text>
-            </view>
-            <view wx:for="{{row}}" wx:for-item="cell" wx:key="cellIndex" class="chart-cell {{cell.char ? '' : 'empty'}}">
+            <view wx:for="{{row}}" wx:for-item="cell" wx:key="cellIndex" class="chart-cell {{cell.char ? '' : 'empty'}}" bindtap="playAudio" data-romaji="{{cell.romaji}}">
               <view wx:if="{{cell.char}}">
                 <text class="char-main">{{cell.char}}</text>
                 <text class="char-sub">{{currentTab === 'basic' ? (katakanaBasic[rowIndex] && katakanaBasic[rowIndex][cellIndex] ? katakanaBasic[rowIndex][cellIndex].char : '') : currentTab === 'dakuten' ? (katakanaDakuten[rowIndex] && katakanaDakuten[rowIndex][cellIndex] ? katakanaDakuten[rowIndex][cellIndex].char : '') : (katakanaYouon[rowIndex] && katakanaYouon[rowIndex][cellIndex] ? katakanaYouon[rowIndex][cellIndex].char : '')}}</text>

@@ -3,7 +3,7 @@
   <!-- 返回首页按钮 -->
   <view class="header-bar">
     <view class="back-btn" bindtap="goHome">
-      <text>← 返回首页</text>
+      <text class="back-arrow">←</text>
     </view>
   </view>
 
@@ -22,7 +22,12 @@
         data-type="{{item.id}}"
         bindtap="selectPracticeType"
       >
-        <view class="type-icon">{{item.icon}}</view>
+        <view class="type-icon {{item.id === 'youon' ? 'youon' : ''}}">
+          <block wx:if="{{item.id === 'youon'}}">
+            <text wx:for="{{item.icon}}" wx:for-item="char" wx:key="*this" class="youon-char">{{char}}</text>
+          </block>
+          <text wx:else>{{item.icon}}</text>
+        </view>
         <text class="type-name">{{item.name}}</text>
       </view>
     </view>

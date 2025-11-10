@@ -2,7 +2,7 @@
 .container {
   min-height: 100vh;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 60rpx 40rpx;
+  padding: 60rpx 20rpx;
   box-sizing: border-box;
 }
 
@@ -28,6 +28,7 @@
 
 .section {
   margin-bottom: 60rpx;
+  width: 100%;
 }
 
 .section-title {
@@ -42,19 +43,30 @@
 /* 假名类型选择 */
 .script-selector {
   display: flex;
-  gap: 20rpx;
+  flex-direction: row;
+  gap: 10rpx;
   justify-content: space-between;
+  width: 100%;
+  max-width: 100%;
 }
 
 .script-item {
   flex: 1;
   background: rgba(255, 255, 255, 0.95);
   border-radius: 20rpx;
-  padding: 40rpx 20rpx;
   text-align: center;
   box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
   border: 4rpx solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  padding: 40rpx 15rpx;
+  min-width: 0;
+  min-height: 0;
 }
 
 .script-item.active {
@@ -64,15 +76,19 @@
 }
 
 .script-char {
-  display: block;
-  font-size: 80rpx;
+  font-size: 65rpx;
   font-weight: bold;
   color: #667eea;
+  line-height: 1.3;
+  white-space: nowrap;
+  letter-spacing: 2rpx;
+}
+
+.script-item:not(:only-child) .script-char {
   margin-bottom: 15rpx;
 }
 
 .script-name {
-  display: block;
   font-size: 28rpx;
   color: #333;
   font-weight: 500;
